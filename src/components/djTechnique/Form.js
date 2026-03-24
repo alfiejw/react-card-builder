@@ -1,7 +1,7 @@
 import React from "react";
 import { MaterialSymbol } from "react-material-symbols";
 
-const YugiohForm = ({
+const DjTechniqueForm = ({
   inputValues,
   handleInputChange,
   handleFileChange,
@@ -18,23 +18,23 @@ const YugiohForm = ({
       }));
     };
 
-    updateInputValue("yugiohIdentifier", randomNumber);
+    updateInputValue("djTechniqueIdentifier", randomNumber);
   }
 
   return (
     <div className="w-full flex flex-col items-start justify-start">
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohTemplate"
+          htmlFor="djTechniqueTemplate"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Template:
         </label>
         <select
           onChange={handleInputChange}
-          name="yugiohTemplate"
+          name="djTechniqueTemplate"
           className="cursor-pointer bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          value={inputValues.yugiohTemplate}
+          value={inputValues.djTechniqueTemplate}
         >
           <option value="normal">Normal</option>
           <option value="effect">Effect</option>
@@ -64,20 +64,20 @@ const YugiohForm = ({
         />
       </div>
 
-      {inputValues.yugiohTemplate !== "spell" &&
-        inputValues.yugiohTemplate !== "trap" && (
+      {inputValues.djTechniqueTemplate !== "spell" &&
+        inputValues.djTechniqueTemplate !== "trap" && (
           <div className="w-full mb-4">
             <label
-              htmlFor="yugiohElement"
+              htmlFor="djTechniqueElement"
               className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
             >
               Element:
             </label>
             <select
               onChange={handleInputChange}
-              name="yugiohElement"
+              name="djTechniqueElement"
               className="cursor-pointer bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-              value={inputValues.yugiohElement}
+              value={inputValues.djTechniqueElement}
             >
               <option value="dark">Dark</option>
               <option value="light">Light</option>
@@ -91,23 +91,23 @@ const YugiohForm = ({
           </div>
         )}
 
-      {inputValues.yugiohTemplate !== "spell" &&
-        inputValues.yugiohTemplate !== "trap" && (
+      {inputValues.djTechniqueTemplate !== "spell" &&
+        inputValues.djTechniqueTemplate !== "trap" && (
           <div className="w-full mb-4">
             <label
-              htmlFor="yugiohLevel"
+              htmlFor="djTechniqueLevel"
               className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
             >
               Level:
             </label>
             <input
               type="range"
-              name="yugiohLevel"
+              name="djTechniqueLevel"
               min="0"
               max="12"
               className="cursor-pointer bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
               onChange={handleInputChange}
-              value={inputValues.yugiohLevel}
+              value={inputValues.djTechniqueLevel}
             />
             <div className="flex justify-between mt-2 text-xs text-gray-600 select-none">
               {Array.from({ length: 13 }, (_, index) => (
@@ -136,109 +136,109 @@ const YugiohForm = ({
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohEdition"
+          htmlFor="djTechniqueEdition"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Edition:
         </label>
         <input
           type="text"
-          name="yugiohEdition"
+          name="djTechniqueEdition"
           className="bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          value={inputValues.yugiohEdition}
+          value={inputValues.djTechniqueEdition}
           onChange={handleInputChange}
         />
       </div>
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohCardNumber"
+          htmlFor="djTechniqueCardNumber"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Card/Set Number:
         </label>
         <input
           type="text"
-          name="yugiohCardNumber"
+          name="djTechniqueCardNumber"
           className="bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          value={inputValues.yugiohCardNumber}
+          value={inputValues.djTechniqueCardNumber}
           onChange={handleInputChange}
         />
       </div>
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohCardType"
+          htmlFor="djTechniqueCardType"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Type:
         </label>
         <input
           type="text"
-          name="yugiohCardType"
+          name="djTechniqueCardType"
           className="bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           onChange={handleInputChange}
-          value={inputValues.yugiohCardType}
+          value={inputValues.djTechniqueCardType}
         />
       </div>
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohEffect"
+          htmlFor="djTechniqueEffect"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Effect:
         </label>
         <input
           type="text"
-          name="yugiohEffect"
+          name="djTechniqueEffect"
           className="bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           onChange={handleInputChange}
-          value={inputValues.yugiohEffect}
+          value={inputValues.djTechniqueEffect}
         />
       </div>
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohAttack"
+          htmlFor="djTechniqueAttack"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Attack:
         </label>
         <input
           type="range"
-          name="yugiohAttack"
+          name="djTechniqueAttack"
           min="0"
           max="9900"
           step="100"
           className="pl-0.5 pr-0.25 cursor-pointer bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           onChange={handleInputChange}
-          value={inputValues.yugiohAttack}
+          value={inputValues.djTechniqueAttack}
         />
       </div>
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohDefense"
+          htmlFor="djTechniqueDefense"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Defense:
         </label>
         <input
           type="range"
-          name="yugiohDefense"
+          name="djTechniqueDefense"
           min="0"
           max="9900"
           step="100"
           className="pl-0.5 pr-0.25 cursor-pointer bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
           onChange={handleInputChange}
-          value={inputValues.yugiohDefense}
+          value={inputValues.djTechniqueDefense}
         />
       </div>
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohIdentifier"
+          htmlFor="djTechniqueIdentifier"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Identifier:
@@ -246,9 +246,9 @@ const YugiohForm = ({
         <div className="w-full relative">
           <input
             type="text"
-            name="yugiohIdentifier"
+            name="djTechniqueIdentifier"
             className="bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            value={inputValues.yugiohIdentifier}
+            value={inputValues.djTechniqueIdentifier}
             onChange={handleInputChange}
           />
           <div
@@ -267,16 +267,16 @@ const YugiohForm = ({
 
       <div className="w-full mb-4">
         <label
-          htmlFor="yugiohCopyright"
+          htmlFor="djTechniqueCopyright"
           className="block select-none mb-1 text-xs font-medium text-neutral-900 dark:text-neutral-300"
         >
           Copyright:
         </label>
         <input
           type="text"
-          name="yugiohCopyright"
+          name="djTechniqueCopyright"
           className="bg-neutral-50 border border-neutral-300 text-neutral-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-neutral-800 dark:border-neutral-600 dark:placeholder-neutral-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-          value={inputValues.yugiohCopyright}
+          value={inputValues.djTechniqueCopyright}
           onChange={handleInputChange}
         />
       </div>
@@ -284,4 +284,4 @@ const YugiohForm = ({
   );
 };
 
-export default YugiohForm;
+export default DjTechniqueForm;

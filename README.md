@@ -27,8 +27,6 @@
 
 - [x] **Lorcana**
 - [x] **Yu-Gi-Oh**
-- [ ] **Pokémon** (Coming Soon!)
-- [ ] **Magic: The Gathering** (Coming Soon!)
 
 ## Installation
 

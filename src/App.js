@@ -2,63 +2,45 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CardPage from "./components/CardPage";
-import LorcanaCard from "./components/lorcana/Card";
-import LorcanaForm from "./components/lorcana/Form";
-import YugiohCard from "./components/yugioh/Card";
-import YugiohForm from "./components/yugioh/Form";
+import DjTechniqueCard from "./components/djTechnique/Card";
+import DjTechniqueForm from "./components/djTechnique/Form";
 import { toPng } from "html-to-image";
 import { jsPDF } from "jspdf";
 import "react-material-symbols/rounded";
 
 function App() {
+  // Refs to the off-screen card and the visible 2D canvas used for export/preview.
   const divRef = useRef(null);
   const twoDimensionalCanvas = useRef(null);
+
+  // UI and renderer state.
   const [canvasPath, setCanvasPath] = useState(null);
   const [cardBuilderType, setCardBuilderType] = useState(0);
   const [rotateY, setRotateY] = useState(true);
   const [threeDimensional, setThreeDimensional] = useState(true);
   const [zoomPercent, setZoomPercent] = useState(0);
+
+  // Card field values used by the active builder form and card component.
   const [inputValues, setInputValues] = useState({
-    name: "John Uberbacher",
-    artwork: "/lorcana/cards/template.png",
+    name: "Technique Name",
+    artwork: "/doubleJinx_logo.jpg",
 
-    type: "Character",
-    lorcanaVersion: "Reluctant Ally",
-    lorcanaClassification: "Storyborn • Ally • Knight ",
-    template: "emerald-character",
-    lorcanaInkable: true,
-    cost: 6,
-    lore: 3,
-    effect: "Exert shosen opposing character.",
-    strength: 3,
-    willpower: 5,
-    rarity: "common",
-
-    lorcanaUnnamedAbility: "Exert chosen opposing character.",
-    lorcanaNamedAbilityTitle: "Adventure Ahead",
-    lorcanaNamedAbilityDescription:
-      "Whenever you play a character with cost 2 or less, you may exert them to draw a card.",
-    lorcanaCopyright: "Disney Lorcana © Disney",
-    lorcanaArtist: "John Uberbacher",
-    lorcanaCardNumber: "1/204 • EN • 1",
-    lorcanaFlavorText:
-      "The best part about a beachside concert is that there's always room for one more.",
-
-    yugiohTemplateType: "character",
-    yugiohElement: "dark",
-    yugiohLevel: 5,
-    yugiohEdition: "1st Edition",
-    yugiohCardNumber: "JU25-EN004",
-    yugiohTemplate: "normal",
-    yugiohEffect:
+    djTechniqueTemplateType: "character",
+    djTechniqueElement: "dark",
+    djTechniqueLevel: 5,
+    djTechniqueEdition: "1st Edition",
+    djTechniqueCardNumber: "DJT-EN004",
+    djTechniqueTemplate: "normal",
+    djTechniqueEffect:
       'If this card is banished: You can Special Summon 1 Level 4 or lower LIGHT Spellcaster monster from your hand or Deck, except "Astral Sorcerer of the Mystic Veil." You can only use each effect of "Astral Sorcerer of the Mystic Veil" once per turn.',
-    yugiohCardType: "Monster/Effect",
-    yugiohAttack: 2000,
-    yugiohDefense: 1600,
-    yugiohIdentifier: "1234567890",
-    yugiohCopyright: "2025 KONAMI",
+    djTechniqueCardType: "Monster/Effect",
+    djTechniqueAttack: 2000,
+    djTechniqueDefense: 1600,
+    djTechniqueIdentifier: "1234567890",
+    djTechniqueCopyright: "2026 DOUBLE JINX",
   });
 
+  // Generic handler for text/select/range/checkbox form updates.
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -68,6 +50,7 @@ function App() {
     }));
   };
 
+  // Reads uploaded artwork file and stores the generated object URL in state.
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -83,19 +66,23 @@ function App() {
     }
   };
 
+  // Switches the builder/template type and refreshes the canvas snapshot.
   const handleToggleCardBuilderType = useCallback((value) => {
     setCardBuilderType(value);
     handleCapture();
   }, []);
 
+  // Toggles automatic Y-axis card rotation in 3D view.
   const handleToggleRotateY = () => {
     setRotateY(!rotateY);
   };
 
+  // Toggles between 2D canvas view and 3D card view.
   const handleToggleThreeDimensional = () => {
     setThreeDimensional(!threeDimensional);
   };
 
+  // Captures the hidden card DOM node to PNG, then draws it to the visible 2D canvas.
   const handleCapture = useCallback(() => {
     if (!divRef.current) {
       console.warn("divRef is not available");
@@ -132,17 +119,19 @@ function App() {
       });
   }, [divRef, setCanvasPath]);
 
-  const data = [
-    {
-      name: "Lorcana",
-      backImage: "./lorcana/cards/normal_back.png",
-    },
-    {
-      name: "Yu-Gi-Oh",
-      backImage: "./yugioh/cards/normal_back.png",
-    },
-  ];
+  // Per-builder display metadata (name + back image for 3D rendering).
+  const templateData =
+    cardBuilderType === 0
+      ? {
+          name: "Double Jinx Technique",
+          backImage: "./djTechnique/cards/normal_back.png",
+        }
+      : {
+          name: "Double Jinx Technique",
+          backImage: "./djTechnique/cards/normal_back.png",
+        };
 
+        // Downloads the latest captured PNG.
   const saveAsImage = () => {
     if (!canvasPath) {
       console.warn("No canvas path available to save as image.");
@@ -155,6 +144,7 @@ function App() {
     link.click();
   };
 
+  // Exports the current 2D canvas image into a single-page PDF.
   const saveAsPDF = () => {
     const canvas = twoDimensionalCanvas.current;
     if (!canvas) {
@@ -169,6 +159,7 @@ function App() {
     pdf.save(inputValues.name + ".pdf");
   };
 
+  // Re-capture after changing builder type so preview/export match the active builder.
   useEffect(() => {
     // Capture the canvas after fields are updated
     setTimeout(() => {
@@ -176,32 +167,28 @@ function App() {
     }, 100); // Adjust timeout if needed
   }, [cardBuilderType]);
 
+  // Re-capture whenever any card field value changes.
   useEffect(() => {
     handleCapture();
   }, [inputValues, handleCapture]);
 
   return (
+    // Main app shell: left panel (controls) + right panel (preview/export view).
     <div className="flex flex-col h-screen bg-neutral-50 dark:bg-neutral-950 overflow-hidden">
       <div className="bg-grid relative h-full flex flex-row">
+        {/* Left control panel */}
         <div className="py-4 pl-4 h-full w-80 min-w-80 overflow-hidden z-10">
           <div className="h-full overflow-y-auto flex flex-col bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-600 shadow-lg rounded-xl p-4">
             <div className="text-2xl mb-1 dark:text-white select-none">
-              {data[cardBuilderType].name} Builder
+              {templateData.name} Builder
             </div>
             <div className="text-neutral-400 text-sm mb-4 select-none">
               Craft personalized trading cards with custom names and effects
             </div> 
             <div className="w-full flex flex-col justify-between rounded-xl pt-4 px-4 pb-1 border border-neutral-200 dark:bg-neutral-950 dark:border-neutral-600 relative h-full overflow-y-auto">
+              {/* Render only the active builder form. */}
               {cardBuilderType === 0 && (
-                <LorcanaForm
-                  inputValues={inputValues}
-                  handleInputChange={handleInputChange}
-                  handleFileChange={handleFileChange}
-                />
-              )}
-
-              {cardBuilderType === 1 && (
-                <YugiohForm
+                <DjTechniqueForm
                   inputValues={inputValues}
                   handleInputChange={handleInputChange}
                   handleFileChange={handleFileChange}
@@ -225,26 +212,27 @@ function App() {
             </div>
           </div>
         </div>
+
+        {/* Right preview panel */}
         <div className="h-full w-full relative">
-          <Header toggleCardBuilderType={handleToggleCardBuilderType} />
+          {/* Builder selector header */}
+          <Header
+            toggleCardBuilderType={handleToggleCardBuilderType}
+            cardBuilderType={cardBuilderType}
+          />
           <div className="h-full w-full">
+            {/* Hidden DOM render target used by html-to-image capture. */}
             <div className="overflow-hidden h-0 w-0">
               {cardBuilderType === 0 && (
-                <LorcanaCard
-                  canvasPath={canvasPath}
-                  inputValues={inputValues}
-                  ref={divRef}
-                />
-              )}
-
-              {cardBuilderType === 1 && (
-                <YugiohCard
+                <DjTechniqueCard
                   canvasPath={canvasPath}
                   inputValues={inputValues}
                   ref={divRef}
                 />
               )}
             </div>
+
+            {/* Visible 2D canvas render target. */}
             <canvas
               ref={twoDimensionalCanvas}
               className={`w-full h-full object-contain rounded-lg overflow-hidden max-w-xl m-auto flex p-10 ${
@@ -252,11 +240,12 @@ function App() {
               }`}
             />
 
+            {/* Interactive 3D card preview. */}
             {canvasPath && threeDimensional && (
               <div className="select-none h-full w-full flex flex-col cursor-grab items-center justify-center overflow-hidden">
                 <CardPage
                   frontImage={canvasPath}
-                  backImage={data[cardBuilderType].backImage}
+                  backImage={templateData.backImage}
                   rotateY={rotateY}
                   setZoomPercent={setZoomPercent}
                   zoomPercent={zoomPercent}
@@ -264,6 +253,8 @@ function App() {
               </div>
             )}
           </div>
+
+          {/* Bottom toolbar controls (zoom, 2D/3D toggle, rotation). */}
           <Footer
             toggleRotateY={handleToggleRotateY}
             toggleThreeDimensional={handleToggleThreeDimensional}
