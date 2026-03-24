@@ -1,0 +1,52 @@
+This app is easiest to understand if you think of it as a pipeline:
+
+- A single source of truth for card data
+- A UI for editing that data
+- A visual template that draws that data onto a card
+- A capture/export layer that turns the visual card into image/PDF
+
+Here is the high-level walk-through.
+
+- The app entry point
+- The main orchestrator is App.js.
+- It stores all card field values in one object called inputValues.
+- That object includes things like name, element, effect text, ATK/DEF, etc.
+- This is the canonical data model for the current card.
+- Form vs Card (core distinction)
+- Form.js is the editor panel.
+- Card.js is the visual card template.
+
+In plain terms:
+Form: where users type/select values.
+Card: where those values are drawn at specific positions on the artwork/template.
+
+So Form changes data, Card displays data.
+
+How data moves through the app
+- App holds the data.
+- App gives that data to Form so Form can show current values.
+- App also gives that same data to Card so Card can render it.
+- When user edits a field in Form, Form tells App about the change.
+- App updates inputValues.
+- React re-renders, so Card immediately reflects the new value.
+
+About the terms you mentioned
+
+- Prop: a value passed from one component to another, like a function argument.
+Example conceptually: App passes inputValues to Form and Card.
+- Renderer: the code that turns data into visible UI.
+In this app, Card.js is the renderer for the card image layout.
+- Component: a reusable UI unit (App, Form, Card, Header, Footer).
+
+How the visual card is produced
+
+- Card is rendered off-screen in App (hidden container in App.js).
+- App uses html-to-image to screenshot that hidden card.
+- The screenshot is put into a canvas for 2D viewing and export.
+- The same screenshot is also used as the front texture for the 3D preview via CardPage.js.
+- Export buttons in App save image or PDF from that generated canvas/image.
+
+Other pieces
+- Header.js: template selector area.
+- Footer.js: controls like 2D/3D mode, rotation, zoom.
+- index.css: global styling and custom font definitions used by the card template.

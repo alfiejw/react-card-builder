@@ -35,7 +35,7 @@ const Card = ({ frontImage, backImage, rotateY }) => {
 
   return (
     <mesh rotation={[0, rotationY, 0]}>
-      <boxGeometry args={[1, 1.4, 0.01]} />
+      <boxGeometry args={[1, 1.73, 0.01]} />
       <meshBasicMaterial attach="material-4" map={frontTexture} />
       <meshBasicMaterial attach="material-5" map={backTexture} />
       <meshBasicMaterial attach="material-0" color="DimGray" /> {/* Right edge */}

@@ -4,7 +4,7 @@ import "react-material-symbols/rounded";
 const DjTechniqueCard = forwardRef(
   ({ inputValues, templateImage, cardImage }, ref) => {
     return (
-      <div ref={ref} className="w-[750px] h-auto aspect-[7/10] relative">
+      <div ref={ref} className="w-[750px] h-auto aspect-[7/12.1] relative">
         <div
           style={{ backgroundImage: `url(${inputValues.artwork})` }}
           className="object-fit bg-center bg-cover select-none absolute rounded-[2px] top-[189px] left-[85px] w-[580px] h-[570px] object-cover0"
@@ -13,7 +13,7 @@ const DjTechniqueCard = forwardRef(
         <img
           src={"./djTechnique/cards/" + inputValues.djTechniqueTemplate + ".png"}
           className="select-none absolute top-0 left-0 right-0 bottom-0 h-full w-full object-fit"
-          alt={"TCG Card Builder by John Uberbacher"}
+          alt={"Double Jinx Card Builder by Alfred Joarder-White, based on the TCG Card Builder by John Uberbacher"}
         />
 
         <img
@@ -24,7 +24,7 @@ const DjTechniqueCard = forwardRef(
               ? "./djTechnique/icons/trap.png"
               : "./djTechnique/icons/" + inputValues.djTechniqueElement + ".png"
           }
-          alt={"TCG Card Builder by John Uberbacher"}
+          alt={"Double Jinx Card Builder by Alfred Joarder-White, based on the TCG Card Builder by John Uberbacher"}
           className="select-none absolute top-[48px] right-[50px]"
         />
 

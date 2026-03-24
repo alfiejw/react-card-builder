@@ -30,7 +30,7 @@ function App() {
     djTechniqueLevel: 5,
     djTechniqueEdition: "1st Edition",
     djTechniqueCardNumber: "DJT-EN004",
-    djTechniqueTemplate: "normal",
+    djTechniqueTemplate: "action",
     djTechniqueEffect:
       'If this card is banished: You can Special Summon 1 Level 4 or lower LIGHT Spellcaster monster from your hand or Deck, except "Astral Sorcerer of the Mystic Veil." You can only use each effect of "Astral Sorcerer of the Mystic Veil" once per turn.',
     djTechniqueCardType: "Monster/Effect",
@@ -124,11 +124,11 @@ function App() {
     cardBuilderType === 0
       ? {
           name: "Double Jinx Technique",
-          backImage: "./djTechnique/cards/normal_back.png",
+          backImage: "./djTechnique/cards/action_back.png",
         }
       : {
           name: "Double Jinx Technique",
-          backImage: "./djTechnique/cards/normal_back.png",
+          backImage: "./djTechnique/cards/action_back.png",
         };
 
         // Downloads the latest captured PNG.
